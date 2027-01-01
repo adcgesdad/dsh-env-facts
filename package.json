@@ -1,0 +1,48 @@
+{
+  "name": "dsh-env-facts",
+  "version": "0.1.3",
+  "description": "只读的 DSH 环境事实层：插件清单、关键路径、运行状态，一次调用给出当前现场",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "check": "node --check lib/index.js"
+  },
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.5 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adcgesdad/dsh-env-facts.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "env",
+    "facts",
+    "inspection"
+  ]
+}

@@ -1,0 +1,16 @@
+# dsh-env-facts 的 bundle patch —— 把这个只读的环境事实工具挂进 DSH 配置树
+#
+#   insert: 往配置树里加一行 entry
+#   id:     这一行的唯一标识
+#   name:   'dsh-env-facts' 解析到本包入口 lib/index.js
+
+- insert:
+    - id: env-facts
+      name: 'dsh-env-facts'
+      config:
+        # 默认读哪个 profile 的依赖清单。留空则用 DSH_PROFILE 环境变量，再没有就用 desktop。
+        profile: ''
+        # 各域的缓存时长（毫秒）。现场会变，所以给短一点；要立刻看新值就传 refresh=true。
+        pluginsTtlMs: 60000
+        pathsTtlMs: 60000
+        runtimeTtlMs: 15000
