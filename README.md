@@ -2,6 +2,34 @@
 
 只读的环境事实层。一个工具 `env_facts`，三个域，把「现在这套 DSH 装了什么、关键目录在哪、跑的是什么版本」一次说清。
 
+## 安装
+
+要求 DSH 版本满足 `package.json` 的 `engines.dsh`（0.2.1-rc.5 至 0.5.0 之前）。Git 安装方式有两种，任选其一：
+
+**DSH 插件页**：打开 **插件 → 添加插件 → 安装第三方插件**，在「包名或地址」里填入
+
+```
+github:adcgesdad/dsh-env-facts
+```
+
+也可以填完整仓库地址 `https://github.com/adcgesdad/dsh-env-facts`。
+
+**命令行**：
+
+```sh
+dsh plugin --profile desktop add github:adcgesdad/dsh-env-facts
+```
+
+把 `desktop` 换成目标 profile 名（如 `web`）。安装完成后组合包默认启用，重载或新开会话即可调用 `env_facts`。
+
+**固定到某个提交**（可复现）：
+
+```
+github:adcgesdad/dsh-env-facts#<40 位完整 commit SHA>
+```
+
+Git 安装拿的是仓库当时的提交；要更新就在安装处填入带新提交号的地址重新安装。地址可以在 GitHub 仓库页的 **Code → Clone** 看到，提交号在 **Commits** 页复制。
+
 ## 为什么
 
 回答「我装了什么插件」「关键目录在哪」「宿主跑的是什么版本」这类问题，如果每次都要翻目录、比对文件时间，就慢且容易记错。这个插件把那些动作固定下来，输出带 `refreshedAt` 和 `source`。
