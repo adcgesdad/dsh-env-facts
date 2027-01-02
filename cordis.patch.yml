@@ -8,9 +8,7 @@
     - id: env-facts
       name: 'dsh-env-facts'
       config:
-        # 默认读哪个 profile 的依赖清单。留空则用 DSH_PROFILE 环境变量，再没有就用 desktop。
+        # 默认读哪个 profile 的依赖清单。留空则用宿主 profile 或 DSH_PROFILE 环境变量，再没有就用 desktop。
         profile: ''
         # 各域的缓存时长（毫秒）。现场会变，所以给短一点；要立刻看新值就传 refresh=true。
         pluginsTtlMs: 60000
-        pathsTtlMs: 60000
-        runtimeTtlMs: 15000

@@ -1,6 +1,6 @@
 {
   "name": "dsh-env-facts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "只读的 DSH 环境事实层：插件清单、关键路径、运行信息，一次调用给出当前现场",
   "type": "module",
   "main": "lib/index.js",
@@ -21,7 +21,8 @@
     }
   },
   "scripts": {
-    "check": "node --check lib/index.js"
+    "check": "node --check lib/index.js",
+    "test": "node --test"
   },
   "os": [
     "linux",

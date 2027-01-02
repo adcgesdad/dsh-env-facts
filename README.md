@@ -34,7 +34,7 @@ Git 安装拿的是仓库当时的提交；要更新就在安装处填入带新�
 
 回答「我装了什么插件」「关键目录在哪」「宿主跑的是什么版本」这类问题，如果每次都要翻目录、比对文件时间，就慢且容易记错。这个插件把那些动作固定下来，输出带 `refreshedAt` 和 `source`。
 
-它不是第二份真相：权威数据都在磁盘上（profile 的 package.json、cordis.patch.yml），这里只做发现、归一化、补语义。**不写任何文件，不访问网络。**
+数据来自 profile 的 package.json、文件系统和宿主进程。**不写任何文件，不主动访问网络。**
 
 ## 三个域
 
@@ -52,9 +52,12 @@ env_facts { domain: "paths", refresh: true, profile: "web" }
 env_facts { domain: "runtime" }
 ```
 
-缓存很短的（plugins 60s / paths 60s / runtime 15s），刚改过文件就传 `refresh: true`。
+默认仅 `plugins` 缓存 60 秒。`paths` 和 `runtime` 默认每次读取。旧配置中显式指定的正整数 `pluginsTtlMs`、`pathsTtlMs` 和 `runtimeTtlMs` 仍生效。传 `refresh: true` 会先丢弃对应缓存，读取失败后也不会复用旧值。
 
 ## 已知边界
+
+- 顶层 `profile` 是查询目标，仅接受单个目录名。`runtime.host.profile` 优先取宿主的 `profileContext.name`，再取 `DSH_PROFILE`，两者均未提供时为 `null`。
+- `items[].exists` 为 `null` 表示无法确认。插件条目的存在性按目录项判断，断链时目录项仍存在，详情见 `note`。依赖、符号链接和 bundles 均不能证明插件已加载。
 
 - `runtime` 里的 `pid` 是**宿主进程**（插件跑在宿主里），不是子进程；`electron` 为 null 说明这一份是 node 运行时。
 - 宿主进程的 `cwd` 不一定是任务工作区；`paths` 只用 `DSH_HOME` 推导，不猜工作区。`runtime.host.cwd` 是宿主进程的真实 cwd，读它而不是拿它当工作区。
